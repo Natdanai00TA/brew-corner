@@ -1,8 +1,10 @@
+import Link from "next/link";
 import Button from "@/components/Button";
 import LikeButton from "@/components/LikeButton";
 import QuantityPicker from "@/components/QuantityPicker";
 
 export default function ProductCard({
+  id,
   name,
   description,
   price,
@@ -24,7 +26,11 @@ export default function ProductCard({
           {calories} kcal
         </span>
       </div>
-      <h3 className="text-lg font-semibold">{name}</h3>
+      <h3 className="text-lg font-semibold">
+        <Link href={`/menu/${id}`} className="hover:underline">
+          {name}
+        </Link>
+      </h3>
       <p className="mt-1 text-sm text-stone-600">{description}</p>
       <div className="mt-4 flex items-center justify-between">
         <span className="font-bold text-brand-900">{price} บาท</span>
