@@ -1,16 +1,28 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata = { title: "เกี่ยวกับร้าน | Brew Corner" };
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-24">
+    <main className="animate-fade-up mx-auto w-full max-w-5xl px-6 py-16 sm:py-24">
       <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">
         Our House
       </p>
       <h1 className="mt-3 text-4xl font-light tracking-tight text-brand-900 sm:text-5xl">
         เกี่ยวกับร้าน Brew Corner
       </h1>
+
+      <div className="relative mt-10 aspect-[16/8] w-full overflow-hidden border border-brand-900/15 bg-brand-100">
+        <Image
+          src="/images/hero-2.jpg"
+          alt="บรรยากาศการสกัดกาแฟของ Brew Corner"
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 1024px"
+          className="animate-ken-burns object-cover"
+        />
+      </div>
 
       <div className="mt-10 grid grid-cols-1 gap-10 border-t border-brand-900/15 pt-10 lg:grid-cols-12">
         <div className="space-y-4 text-base font-light leading-relaxed text-stone-600 lg:col-span-7">
@@ -19,7 +31,7 @@ export default function AboutPage() {
             คือร้านกาแฟสมมติที่ใช้เป็นโปรเจกต์ตัวอย่างในวิชาการพัฒนาเว็บแอปพลิเคชันสมัยใหม่
             ข้อมูลทั้งหมดเป็นข้อมูลสมมติ
           </p>
-          <p className="text-brand-900 font-normal">
+          <p className="font-normal text-brand-900">
             ร้านกาแฟขนาดเล็กที่เน้นเมล็ดกาแฟคั่วใหม่ทุกวัน เปิดบริการ 08:00 –
             18:00 น.
           </p>

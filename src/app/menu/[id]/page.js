@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Button from "@/components/Button";
@@ -21,7 +22,7 @@ export default async function ProductPage({ params }) {
   const formattedId = String(product.id).padStart(2, "0");
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-6 py-14 sm:py-20">
+    <main className="animate-fade-up mx-auto w-full max-w-5xl px-6 py-14 sm:py-20">
       <Link
         href="/menu"
         className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-stone-500 uppercase transition-colors hover:text-brand-900"
@@ -31,46 +32,39 @@ export default async function ProductPage({ params }) {
       </Link>
 
       <div className="mt-8 grid grid-cols-1 border border-brand-900/15 bg-white lg:grid-cols-12">
-        {/* Left Editorial Block */}
-        <div className="flex flex-col justify-between border-b border-brand-900/12 p-8 sm:p-12 lg:col-span-7 lg:border-r lg:border-b-0">
+        {/* Left High-Res Product Photo */}
+        <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-brand-900/12 bg-brand-100/60 lg:col-span-6 lg:aspect-auto lg:min-h-[460px] lg:border-r lg:border-b-0">
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
+          />
+        </div>
+
+        {/* Right Editorial Spec Sheet & Controls */}
+        <div className="flex flex-col justify-between p-8 sm:p-11 lg:col-span-6">
           <div>
-            <div className="flex items-center gap-3 text-[11px] font-medium tracking-[0.2em] uppercase">
-              <span className="text-stone-400">NO. {formattedId}</span>
-              <span className="text-brand-900/20">/</span>
-              <span className="text-accent">{product.category}</span>
+            <div className="flex items-center justify-between text-[11px] font-medium tracking-[0.2em] uppercase">
+              <div className="flex items-center gap-2.5">
+                <span className="text-stone-400">NO. {formattedId}</span>
+                <span className="text-brand-900/20">/</span>
+                <span className="text-accent">{product.category}</span>
+              </div>
+              <LikeButton />
             </div>
 
-            <h1 className="mt-5 text-4xl font-light tracking-tight text-brand-900 sm:text-5xl">
+            <h1 className="mt-4 text-4xl font-light tracking-tight text-brand-900">
               {product.name}
             </h1>
 
-            <p className="mt-4 max-w-md text-base font-light leading-relaxed text-stone-600">
+            <p className="mt-3 text-sm font-light leading-relaxed text-stone-600">
               {product.description}
             </p>
-          </div>
 
-          <div className="mt-12 flex items-center justify-between border-t border-brand-900/10 pt-6">
-            <div>
-              <p className="text-[11px] font-medium tracking-[0.16em] text-stone-400 uppercase">
-                Price
-              </p>
-              <p className="mt-1 text-3xl font-medium text-brand-900">
-                {product.price}{" "}
-                <span className="text-sm font-light text-stone-500">บาท</span>
-              </p>
-            </div>
-            <LikeButton />
-          </div>
-        </div>
-
-        {/* Right Spec Sheet & Controls */}
-        <div className="flex flex-col justify-between bg-brand-50/50 p-8 sm:p-12 lg:col-span-5">
-          <div>
-            <p className="text-[11px] font-medium tracking-[0.2em] text-stone-500 uppercase">
-              Product Details
-            </p>
-
-            <dl className="mt-6 divide-y divide-brand-900/10 border-t border-b border-brand-900/10 text-sm">
+            <dl className="mt-8 divide-y divide-brand-900/10 border-t border-b border-brand-900/10 text-sm">
               <div className="flex items-center justify-between py-3.5">
                 <dt className="font-light text-stone-500">หมวดหมู่</dt>
                 <dd className="font-medium tracking-wider text-brand-900 uppercase">
@@ -85,7 +79,7 @@ export default async function ProductPage({ params }) {
               </div>
               <div className="flex items-center justify-between py-3.5">
                 <dt className="font-light text-stone-500">ราคา</dt>
-                <dd className="font-medium text-brand-900">
+                <dd className="text-lg font-medium text-brand-900">
                   {product.price} บาท
                 </dd>
               </div>
@@ -109,7 +103,7 @@ export default async function ProductPage({ params }) {
             </dl>
           </div>
 
-          <div className="mt-10 flex items-center justify-between gap-4">
+          <div className="mt-9 flex items-center justify-between gap-4">
             <QuantityPicker />
             {product.inStock ? (
               <Button>สั่งเลย</Button>
