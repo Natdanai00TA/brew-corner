@@ -8,9 +8,14 @@ export default function LikeButton() {
   return (
     <button
       onClick={() => setLikes(likes + 1)}
-      className="mt-3 text-sm text-brand-600 hover:text-brand-700"
+      className={`inline-flex items-center gap-1.5 text-xs font-normal tracking-wide transition-colors cursor-pointer ${
+        likes > 0
+          ? "text-accent font-medium"
+          : "text-stone-500 hover:text-brand-900"
+      }`}
     >
-      ♥ ถูกใจ {likes}
+      <span className="text-sm leading-none">{likes > 0 ? "♥" : "♡"}</span>
+      <span>ถูกใจ {likes}</span>
     </button>
   );
 }

@@ -12,36 +12,67 @@ export default function ProductCard({
   inStock,
   calories,
 }) {
+  const formattedId = String(id).padStart(2, "0");
+
   return (
-    <div
-      className={`rounded-2xl border-2 border-brand-100 bg-white p-6 shadow-md transition-shadow hover:shadow-lg ${
+    <article
+      className={`group flex flex-col justify-between border border-brand-900/12 bg-white/85 p-7 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-900/35 hover:bg-white ${
         inStock ? "" : "opacity-60"
       }`}
     >
-      <div className="mb-3 flex items-center justify-between">
-        <span className="rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-medium text-brand-900">
-          {category}
-        </span>
-        <span className="text-xs font-medium text-stone-500">
-          {calories} kcal
-        </span>
+      <div>
+        {/* Top Architectural Meta Row */}
+        <div className="flex items-center justify-between border-b border-brand-900/10 pb-3 text-[11px] tracking-[0.16em] uppercase">
+          <div className="flex items-center gap-2.5">
+            <span className="font-medium text-stone-400">{formattedId}</span>
+            <span className="text-brand-900/20">/</span>
+            <span className="font-medium text-accent">{category}</span>
+          </div>
+          <span className="font-light text-stone-500">{calories} KCAL</span>
+        </div>
+
+        {/* Title + Link to Detail */}
+        <h3 className="mt-5 text-2xl font-medium tracking-tight text-brand-900">
+          <Link
+            href={`/menu/${id}`}
+            className="inline-flex items-center gap-2 transition-colors group-hover:text-accent"
+          >
+            <span>{name}</span>
+            <span className="text-base font-light text-stone-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent">
+              ↗
+            </span>
+          </Link>
+        </h3>
+
+        <p className="mt-2 text-sm font-light leading-relaxed text-stone-600">
+          {description}
+        </p>
       </div>
-      <h3 className="text-lg font-semibold">
-        <Link href={`/menu/${id}`} className="hover:underline">
-          {name}
-        </Link>
-      </h3>
-      <p className="mt-1 text-sm text-stone-600">{description}</p>
-      <div className="mt-4 flex items-center justify-between">
-        <span className="font-bold text-brand-900">{price} บาท</span>
-        {inStock ? (
-          <Button>สั่งเลย</Button>
-        ) : (
-          <span className="text-sm text-stone-500">หมดชั่วคราว</span>
-        )}
+
+      {/* Price & Primary Action */}
+      <div className="mt-7">
+        <div className="flex items-center justify-between">
+          <div>
+            <span className="text-xl font-medium text-brand-900">
+              {price}
+            </span>
+            <span className="ml-1 text-xs font-light text-stone-500">บาท</span>
+          </div>
+          {inStock ? (
+            <Button>สั่งเลย</Button>
+          ) : (
+            <span className="border border-stone-300 px-3 py-1.5 text-xs font-normal tracking-wider text-stone-500">
+              หมดชั่วคราว
+            </span>
+          )}
+        </div>
+
+        {/* Tactile Controls Row */}
+        <div className="mt-5 flex items-center justify-between border-t border-brand-900/10 pt-4">
+          <LikeButton />
+          <QuantityPicker />
+        </div>
       </div>
-      <LikeButton />
-      <QuantityPicker />
-    </div>
+    </article>
   );
 }
