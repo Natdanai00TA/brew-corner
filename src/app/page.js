@@ -115,7 +115,11 @@ export default function Home() {
                 stats={[
                   { value: item.category.toUpperCase(), label: "หมวด" },
                   { value: `${item.calories}`, label: "kcal" },
-                  { value: "พร้อมขาย", label: "สถานะ", restOnly: true },
+                  {
+                    value: item.inStock ? "● พร้อมขาย" : "● หมด",
+                    label: "สถานะ",
+                    tone: item.inStock ? "ok" : "out",
+                  },
                   { value: `${item.price} ฿`, label: "ราคา", highlight: true },
                 ]}
                 scenes={[{ src: item.image, alt: item.name }]}

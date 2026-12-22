@@ -90,7 +90,6 @@ export default function MenuMorphCard({
 
   const isOpen = open ?? (touchOpen || hovered || focusOpen || tapped);
   const n = Math.max(scenes.length, 1);
-  const shownStats = stats.filter((s) => !s.restOnly);
 
   const draw = React.useCallback(() => {
     const g = geo.current;
@@ -234,19 +233,18 @@ export default function MenuMorphCard({
     const qa = (root, sel) => Array.from(root.querySelectorAll(sel));
 
     const statsA = qa(A, ".rmc-gs").map(r);
-    const statsBEls = qa(B, ".rmc-gs").map(r);
-    let bi = 0;
     const pairs = statsA.map((sa, i) => {
-      if (stats[i] && stats[i].restOnly) {
-        const prev = statsBEls[Math.max(bi - 1, 0)] || sa;
-        const prevA = statsA[Math.max(i - 1, 0)];
-        return [
-          sa,
-          { x: prev.x + (sa.x - prevA.x), y: prev.y, w: sa.w, h: sa.h },
-        ];
+      const targetEl = B.querySelector(`[data-stat-idx="${i}"]`);
+      if (targetEl) {
+        return [sa, r(targetEl)];
       }
-      const sb = statsBEls[bi++] || sa;
-      return [sa, sb];
+      const prevEl = B.querySelector(`[data-stat-idx="${Math.max(i - 1, 0)}"]`);
+      const prev = prevEl ? r(prevEl) : sa;
+      const prevA = statsA[Math.max(i - 1, 0)];
+      return [
+        sa,
+        { x: prev.x + (sa.x - prevA.x), y: prev.y, w: sa.w, h: sa.h },
+      ];
     });
 
     const dividers = qa(A, ".rmc-gdiv").map(r);
@@ -263,7 +261,7 @@ export default function MenuMorphCard({
       synopsis: r(q(B, ".rmc-syn")),
     };
     draw();
-  }, [draw, stats]);
+  }, [draw]);
 
   const kick = React.useCallback(() => {
     const st = anim.current;
@@ -399,12 +397,21 @@ export default function MenuMorphCard({
   const stop = (e) => e.stopPropagation();
 
   const L = live.current;
-  const statBlock = (s) => (
-    <span className={s.highlight ? "rmc-stat-hi" : undefined}>
-      <span className="rmc-sv">{s.value}</span>
-      <span className="rmc-sl">{s.label}</span>
-    </span>
-  );
+  const statBlock = (s) => {
+    const cls = [
+      s.highlight ? "rmc-stat-hi" : "",
+      s.tone === "ok" ? "rmc-stat-ok" : "",
+      s.tone === "out" ? "rmc-stat-out" : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    return (
+      <span className={cls || undefined}>
+        <span className="rmc-sv">{s.value}</span>
+        <span className="rmc-sl">{s.label}</span>
+      </span>
+    );
+  };
 
   return (
     <div
@@ -495,18 +502,35 @@ export default function MenuMorphCard({
       <div ref={ghostB} className="rmc-ghost rmc-ghost-b" aria-hidden="true">
         <div className="rmc-gframe" />
         <div className="rmc-body">
-          <span className="rmc-t" style={{ fontSize: 24 }}>
-            {title}
-          </span>
-          <span className="rmc-a">{subtitle}</span>
+          <div className="rmc-bhead">
+            <div className="rmc-bheadtxt">
+              <span className="rmc-t" style={{ fontSize: 24 }}>
+                {title}
+              </span>
+              <span className="rmc-a">{subtitle}</span>
+            </div>
+            {stats.map((s, i) =>
+              s.highlight && !s.restOnly ? (
+                <div key={i} className="rmc-bprice">
+                  <span className="rmc-gs" data-stat-idx={i}>
+                    {statBlock(s)}
+                  </span>
+                </div>
+              ) : null
+            )}
+          </div>
           <p className="rmc-syn">{synopsis}</p>
           <div className="rmc-foot">
             <div className="rmc-gstats">
-              {shownStats.map((s, i) => (
-                <div key={i} className="rmc-gstat">
-                  <span className="rmc-gs">{statBlock(s)}</span>
-                </div>
-              ))}
+              {stats.map((s, i) =>
+                !s.restOnly && !s.highlight ? (
+                  <div key={i} className="rmc-gstat">
+                    <span className="rmc-gs" data-stat-idx={i}>
+                      {statBlock(s)}
+                    </span>
+                  </div>
+                ) : null
+              )}
             </div>
             <span className="rmc-gbtn">{actionLabel}</span>
           </div>

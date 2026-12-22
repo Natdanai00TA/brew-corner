@@ -159,11 +159,26 @@
   flex: none;
   padding: 14px 12px 10px 12px;
 }
+.rmc-ghost-b .rmc-bhead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rmc-ghost-b .rmc-bheadtxt {
+  flex: 1;
+  min-width: 0;
+}
+.rmc-ghost-b .rmc-bprice {
+  flex: none;
+  margin-left: auto;
+  text-align: right;
+}
 .rmc-ghost-b .rmc-foot {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
+  justify-content: space-between;
+  gap: 10px 12px;
   margin-top: 14px;
 }
 .rmc-ghost-b .rmc-gstats {
@@ -220,7 +235,7 @@
   white-space: nowrap;
 }
 .rmc-stat-hi .rmc-sv {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.05;
@@ -230,6 +245,22 @@
 }
 .rmc-inkd .rmc-stat-hi .rmc-sv {
   color: #141413;
+}
+.rmc-inkl .rmc-stat-ok .rmc-sv {
+  color: #4ade80;
+  font-weight: 500;
+}
+.rmc-inkd .rmc-stat-ok .rmc-sv {
+  color: #15803d;
+  font-weight: 600;
+}
+.rmc-inkl .rmc-stat-out .rmc-sv {
+  color: #f87171;
+  font-weight: 500;
+}
+.rmc-inkd .rmc-stat-out .rmc-sv {
+  color: #dc2626;
+  font-weight: 600;
 }
 .rmc-sl {
   display: block;
@@ -461,10 +492,7 @@
   .rmc-ghost-a .rmc-gstat {
     padding: 0 0 0 8px;
   }
-}
-@container (max-width: 340px) {
-  .rmc-ghost-b .rmc-gbtn {
-    flex: 1 1 100%;
-    margin-left: 0;
+  .rmc-ghost-b .rmc-gstats {
+    gap: 10px;
   }
 }
