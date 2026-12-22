@@ -85,10 +85,10 @@ export default function MenuMorphCard({
   const [hovered, setHovered] = React.useState(false);
   const [focusOpen, setFocusOpen] = React.useState(false);
   const [tapped, setTapped] = React.useState(false);
-  const [scrollOpen, setScrollOpen] = React.useState(false);
+  const [touchOpen, setTouchOpen] = React.useState(false);
   const [index, setIndex] = React.useState(0);
 
-  const isOpen = open ?? (hovered || focusOpen || tapped || scrollOpen);
+  const isOpen = open ?? (touchOpen || hovered || focusOpen || tapped);
   const n = Math.max(scenes.length, 1);
   const shownStats = stats.filter((s) => !s.restOnly);
 
@@ -321,6 +321,18 @@ export default function MenuMorphCard({
     onMq();
     mq.addEventListener("change", onMq);
 
+    const touchMq = window.matchMedia("(hover: none), (pointer: coarse)");
+    const onTouchMq = () => {
+      const isTouch = touchMq.matches;
+      setTouchOpen(isTouch);
+      if (isTouch && open === undefined) {
+        anim.current.m = 1;
+        target.current.m = 1;
+      }
+    };
+    onTouchMq();
+    touchMq.addEventListener("change", onTouchMq);
+
     if (open) {
       anim.current.m = 1;
       target.current.m = 1;
@@ -356,31 +368,12 @@ export default function MenuMorphCard({
         document.fonts.removeEventListener("loadingdone", onFonts);
       }
       mq.removeEventListener("change", onMq);
+      touchMq.removeEventListener("change", onTouchMq);
       if (st.raf) cancelAnimationFrame(st.raf);
       st.raf = 0;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [measure]);
-
-  React.useEffect(() => {
-    const el = cardRef.current;
-    if (!el) return;
-    const isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
-    if (!isTouch) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setScrollOpen(entry.isIntersecting);
-      },
-      {
-        rootMargin: "-28% 0px -28% 0px",
-        threshold: 0.2,
-      }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   React.useEffect(() => {
     if (!tapped) return;
@@ -429,7 +422,7 @@ export default function MenuMorphCard({
         if (e.pointerType === "mouse") setHovered(false);
       }}
       onPointerUp={(e) => {
-        if (e.pointerType === "mouse") return;
+        if (e.pointerType === "mouse" || touchOpen) return;
         if (e.target.closest("a, button")) return;
         setTapped((v) => !v);
       }}
