@@ -50,7 +50,7 @@ export default function ProductCard({
           synopsis={description}
           stats={stats}
           scenes={scenes}
-          actionLabel={inStock ? "ดูเมนู" : "หมดชั่วคราว"}
+          actionLabel={inStock ? "ดูเมนู →" : "หมดชั่วคราว"}
           href={`/menu/${id}`}
           inStock={inStock}
           height="420px"

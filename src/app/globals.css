@@ -301,8 +301,8 @@
   padding: 0 16px;
 }
 .rmc-ghost-b .rmc-gbtn {
-  height: 36px;
-  padding: 0 16px;
+  height: 38px;
+  padding: 0 20px;
 }
 .rmc-live {
   position: absolute;
@@ -468,20 +468,37 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, #f9f4ee 0%, #e8dfd3 100%);
-  box-shadow: inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(17, 17, 16, 0.08);
+  background: linear-gradient(180deg, #1f1e1c 0%, #111110 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(17, 17, 16, 0.9);
+  transition: background 0.22s ease, box-shadow 0.22s ease;
+}
+.rmc-btn:hover > .rmc-solid {
+  background: linear-gradient(180deg, #4b3526 0%, #332319 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1px rgba(61, 43, 31, 0.9);
+}
+.rmc-btn:hover > .rmc-glass {
+  background: rgba(249, 244, 238, 0.24);
 }
 .rmc-btn > .rmc-bl {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
+  letter-spacing: 0.05em;
 }
 .rmc-btn > .rmc-bl-l {
   color: #f9f4ee;
 }
 .rmc-btn > .rmc-bl-d {
-  color: #141413;
+  color: #f9f4ee;
+}
+.rmc-btn-out > .rmc-solid,
+.rmc-btn-out:hover > .rmc-solid {
+  background: #efe9e0;
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 16, 0.1);
+}
+.rmc-btn-out > .rmc-bl-d {
+  color: #78716c;
 }
 .rmc-btn:focus-visible,
 .rmc-arrow:focus-visible,
@@ -495,7 +512,7 @@
   top: 0;
   border-radius: 999px;
   pointer-events: none;
-  box-shadow: 0 10px 22px -8px rgba(17, 17, 16, 0.28);
+  box-shadow: 0 12px 24px -10px rgba(17, 17, 16, 0.45);
   z-index: 2;
 }
 @container (max-width: 340px) {

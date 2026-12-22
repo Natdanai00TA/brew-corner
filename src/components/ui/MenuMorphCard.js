@@ -722,7 +722,7 @@ export default function MenuMorphCard({
 
       <Link
         href={href || "/menu"}
-        className="rmc-btn"
+        className={`rmc-btn ${inStock ? "" : "rmc-btn-out"}`}
         ref={(el) => {
           L.btn = el;
         }}

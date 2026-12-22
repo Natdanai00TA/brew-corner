@@ -136,7 +136,7 @@ export default function Home() {
                     { value: `${item.price} ฿`, label: "ราคา", highlight: true },
                   ]}
                   scenes={[{ src: item.image, alt: item.name }]}
-                  actionLabel="ดูเมนู"
+                  actionLabel="ดูเมนู →"
                   href={`/menu/${item.id}`}
                   inStock={item.inStock}
                   height="430px"
