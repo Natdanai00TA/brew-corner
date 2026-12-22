@@ -15,10 +15,10 @@ export default function ProductCard({
   const formattedId = String(id).padStart(2, "0");
 
   const stats = [
-    { value: `${price} ฿`, label: "ราคา" },
+    { value: category.toUpperCase(), label: "หมวด" },
     { value: `${calories}`, label: "kcal" },
-    { value: inStock ? "พร้อมขาย" : "หมด", label: "สถานะ" },
-    { value: category.toUpperCase(), label: "หมวด", restOnly: true },
+    { value: inStock ? "พร้อมขาย" : "หมด", label: "สถานะ", restOnly: true },
+    { value: `${price} ฿`, label: "ราคา", highlight: true },
   ];
 
   const scenes = image ? [{ src: image, alt: name }] : [];

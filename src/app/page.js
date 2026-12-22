@@ -113,14 +113,10 @@ export default function Home() {
                 subtitle={`NO. ${String(item.id).padStart(2, "0")} · ${item.category}`}
                 synopsis={item.description}
                 stats={[
-                  { value: `${item.price} ฿`, label: "ราคา" },
+                  { value: item.category.toUpperCase(), label: "หมวด" },
                   { value: `${item.calories}`, label: "kcal" },
-                  { value: "พร้อมขาย", label: "สถานะ" },
-                  {
-                    value: item.category.toUpperCase(),
-                    label: "หมวด",
-                    restOnly: true,
-                  },
+                  { value: "พร้อมขาย", label: "สถานะ", restOnly: true },
+                  { value: `${item.price} ฿`, label: "ราคา", highlight: true },
                 ]}
                 scenes={[{ src: item.image, alt: item.name }]}
                 actionLabel="ดูเมนู"

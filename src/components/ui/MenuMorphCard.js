@@ -85,9 +85,10 @@ export default function MenuMorphCard({
   const [hovered, setHovered] = React.useState(false);
   const [focusOpen, setFocusOpen] = React.useState(false);
   const [tapped, setTapped] = React.useState(false);
+  const [scrollOpen, setScrollOpen] = React.useState(false);
   const [index, setIndex] = React.useState(0);
 
-  const isOpen = open ?? (hovered || focusOpen || tapped);
+  const isOpen = open ?? (hovered || focusOpen || tapped || scrollOpen);
   const n = Math.max(scenes.length, 1);
   const shownStats = stats.filter((s) => !s.restOnly);
 
@@ -362,6 +363,26 @@ export default function MenuMorphCard({
   }, [measure]);
 
   React.useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+    const isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+    if (!isTouch) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setScrollOpen(entry.isIntersecting);
+      },
+      {
+        rootMargin: "-28% 0px -28% 0px",
+        threshold: 0.2,
+      }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  React.useEffect(() => {
     if (!tapped) return;
     const onDown = (e) => {
       if (cardRef.current && !cardRef.current.contains(e.target)) {
@@ -386,10 +407,10 @@ export default function MenuMorphCard({
 
   const L = live.current;
   const statBlock = (s) => (
-    <>
+    <span className={s.highlight ? "rmc-stat-hi" : undefined}>
       <span className="rmc-sv">{s.value}</span>
       <span className="rmc-sl">{s.label}</span>
-    </>
+    </span>
   );
 
   return (
