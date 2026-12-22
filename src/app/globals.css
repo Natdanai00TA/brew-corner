@@ -90,3 +90,367 @@
     animation: none;
   }
 }
+
+/* WatchHouse Menu Morph Card (Dual Ghost + Spring + Dual-Ink Clip) */
+.rmc-card {
+  position: relative;
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  contain: layout paint;
+  isolation: isolate;
+  background: #ffffff;
+  font-family: var(--font-kanit), "Kanit", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  box-shadow: 0 22px 48px -26px rgba(17, 17, 16, 0.35), 0 0 0 1px rgba(17, 17, 16, 0.1);
+}
+.rmc-card *,
+.rmc-card *::before,
+.rmc-card *::after {
+  box-sizing: border-box;
+}
+.rmc-card:focus-visible {
+  box-shadow: 0 22px 48px -26px rgba(17, 17, 16, 0.4), 0 0 0 2px #9a4a2e;
+}
+.rmc-ghost {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+.rmc-ghost-a {
+  padding: 20px 20px 20px;
+  container-type: inline-size;
+}
+.rmc-ghost-a .rmc-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rmc-ghost-a .rmc-headtxt {
+  flex: 1;
+  min-width: 0;
+}
+.rmc-ghost-a .rmc-gstats {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.rmc-ghost-a .rmc-gstat {
+  padding: 0 8px 0 10px;
+}
+.rmc-ghost-a .rmc-gstat:first-child {
+  padding-left: 0;
+}
+.rmc-ghost-b {
+  padding: 7px;
+  container-type: inline-size;
+}
+.rmc-ghost-b .rmc-gframe {
+  flex: 1 1 auto;
+  min-height: 120px;
+}
+.rmc-ghost-b .rmc-body {
+  flex: none;
+  padding: 14px 12px 10px 12px;
+}
+.rmc-ghost-b .rmc-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 14px;
+}
+.rmc-ghost-b .rmc-gstats {
+  display: flex;
+  gap: 14px;
+}
+.rmc-ghost-b .rmc-gbtn {
+  margin-left: auto;
+}
+.rmc-t {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.rmc-a {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  margin-top: 3px;
+}
+.rmc-ghost-b .rmc-a {
+  margin-top: 3px;
+}
+.rmc-syn {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 10px 0 0;
+  color: #57534e;
+  font-weight: 300;
+}
+.rmc-gs {
+  display: inline-block;
+  vertical-align: top;
+}
+.rmc-sv {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.rmc-sl {
+  display: block;
+  font-size: 11px;
+  font-weight: 300;
+  line-height: 1.3;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.rmc-gbtn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.rmc-ghost-a .rmc-gbtn {
+  height: 34px;
+  padding: 0 16px;
+}
+.rmc-ghost-b .rmc-gbtn {
+  height: 36px;
+  padding: 0 16px;
+}
+.rmc-live {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.rmc-ink > span {
+  display: block;
+}
+.rmc-ink > .rmc-inkd {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+.rmc-inkl .rmc-t,
+.rmc-inkl .rmc-sv {
+  color: #f9f4ee;
+}
+.rmc-inkd .rmc-t,
+.rmc-inkd .rmc-sv {
+  color: #141413;
+}
+.rmc-inkl .rmc-a {
+  color: rgba(249, 244, 238, 0.78);
+}
+.rmc-inkd .rmc-a {
+  color: #9a4a2e;
+}
+.rmc-inkl .rmc-sl {
+  color: rgba(249, 244, 238, 0.7);
+}
+.rmc-inkd .rmc-sl {
+  color: #78716c;
+}
+.rmc-div {
+  background: rgba(249, 244, 238, 0.28);
+}
+.rmc-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  background: #141413;
+  z-index: 0;
+}
+.rmc-slide-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rmc-slide {
+  object-fit: cover;
+  object-position: 50% 50%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.rmc-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 16, 0.58) 0%,
+    rgba(17, 17, 16, 0.04) 34%,
+    rgba(17, 17, 16, 0.04) 56%,
+    rgba(17, 17, 16, 0.78) 100%
+  );
+}
+.rmc-ctl {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.rmc-arrow {
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(20, 20, 19, 0.32);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s;
+}
+.rmc-arrow:hover {
+  background: rgba(20, 20, 19, 0.56);
+}
+.rmc-arrow svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+.rmc-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2px;
+}
+.rmc-dot {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.rmc-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: background-color 0.3s;
+}
+.rmc-dot[aria-current="true"]::before {
+  background: #fff;
+}
+.rmc-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: none;
+  text-decoration: none;
+  z-index: 3;
+}
+.rmc-btn > .rmc-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(249, 244, 238, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(249, 244, 238, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+}
+.rmc-btn > .rmc-solid {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #f9f4ee 0%, #e8dfd3 100%);
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(17, 17, 16, 0.08);
+}
+.rmc-btn > .rmc-bl {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.rmc-btn > .rmc-bl-l {
+  color: #f9f4ee;
+}
+.rmc-btn > .rmc-bl-d {
+  color: #141413;
+}
+.rmc-btn:focus-visible,
+.rmc-arrow:focus-visible,
+.rmc-dot:focus-visible {
+  outline: 2px solid #9a4a2e;
+  outline-offset: 2px;
+}
+.rmc-btnshadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  box-shadow: 0 10px 22px -8px rgba(17, 17, 16, 0.28);
+  z-index: 2;
+}
+@container (max-width: 340px) {
+  .rmc-ghost-a .rmc-gstats {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+  .rmc-ghost-a .rmc-gstat {
+    padding: 0 0 0 8px;
+  }
+}
+@container (max-width: 340px) {
+  .rmc-ghost-b .rmc-gbtn {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+}

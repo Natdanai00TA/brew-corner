@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import HeroMotion from "@/components/HeroMotion";
 import Reveal from "@/components/Reveal";
+import MenuMorphCard from "@/components/ui/MenuMorphCard";
 import { products } from "@/lib/products";
 
 export default function Home() {
@@ -84,7 +84,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured House Selection */}
+      {/* Featured House Selection with Morph Cards */}
       <section className="mx-auto max-w-6xl px-6 py-20">
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-4 border-b border-brand-900/12 pb-6 sm:flex-row sm:items-end">
@@ -108,48 +108,26 @@ export default function Home() {
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
           {featured.map((item, index) => (
             <Reveal key={item.id} delay={index * 110}>
-              <Link
+              <MenuMorphCard
+                title={item.name}
+                subtitle={`NO. ${String(item.id).padStart(2, "0")} · ${item.category}`}
+                synopsis={item.description}
+                stats={[
+                  { value: `${item.price} ฿`, label: "ราคา" },
+                  { value: `${item.calories}`, label: "kcal" },
+                  { value: "พร้อมขาย", label: "สถานะ" },
+                  {
+                    value: item.category.toUpperCase(),
+                    label: "หมวด",
+                    restOnly: true,
+                  },
+                ]}
+                scenes={[{ src: item.image, alt: item.name }]}
+                actionLabel="ดูเมนู"
                 href={`/menu/${item.id}`}
-                className="group flex h-full flex-col justify-between border border-brand-900/12 bg-white/85 transition-all duration-300 hover:-translate-y-1 hover:border-brand-900/40 hover:bg-white hover:shadow-sm"
-              >
-                <div>
-                  <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-brand-900/10 bg-brand-100/60">
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center justify-between text-[11px] tracking-[0.16em] uppercase">
-                      <span className="font-medium text-accent">
-                        {item.category}
-                      </span>
-                      <span className="font-light text-stone-500">
-                        {item.calories} KCAL
-                      </span>
-                    </div>
-                    <h3 className="mt-4 text-2xl font-medium tracking-tight text-brand-900 transition-colors group-hover:text-accent">
-                      {item.name}
-                    </h3>
-                    <p className="mt-1.5 text-sm font-light text-stone-600">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-                <div className="px-6 pb-6">
-                  <div className="flex items-center justify-between border-t border-brand-900/10 pt-4">
-                    <span className="text-lg font-medium text-brand-900">
-                      {item.price} บาท
-                    </span>
-                    <span className="text-xs font-medium tracking-[0.14em] text-stone-500 uppercase transition-transform duration-200 group-hover:translate-x-1 group-hover:text-brand-900">
-                      รายละเอียด →
-                    </span>
-                  </div>
-                </div>
-              </Link>
+                inStock={item.inStock}
+                height="430px"
+              />
             </Reveal>
           ))}
         </div>
