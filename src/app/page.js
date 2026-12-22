@@ -2,6 +2,7 @@ import Link from "next/link";
 import HeroMotion from "@/components/HeroMotion";
 import Reveal from "@/components/Reveal";
 import MenuMorphCard from "@/components/ui/MenuMorphCard";
+import MobileMenuCard from "@/components/ui/MobileMenuCard";
 import { products } from "@/lib/products";
 
 export default function Home() {
@@ -105,28 +106,42 @@ export default function Home() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((item, index) => (
             <Reveal key={item.id} delay={index * 110}>
-              <MenuMorphCard
-                title={item.name}
-                subtitle={`NO. ${String(item.id).padStart(2, "0")} · ${item.category}`}
-                synopsis={item.description}
-                stats={[
-                  { value: item.category.toUpperCase(), label: "หมวด" },
-                  {
-                    value: item.inStock ? "พร้อมขาย" : "● หมด",
-                    label: "สถานะ",
-                    tone: item.inStock ? "ok" : "out",
-                  },
-                  { value: `${item.price} ฿`, label: "ราคา", highlight: true },
-                ]}
-                scenes={[{ src: item.image, alt: item.name }]}
-                actionLabel="ดูเมนู"
-                href={`/menu/${item.id}`}
-                inStock={item.inStock}
-                height="430px"
-              />
+              <div className="block lg:hidden">
+                <MobileMenuCard
+                  id={item.id}
+                  title={item.name}
+                  description={item.description}
+                  price={item.price}
+                  category={item.category}
+                  inStock={item.inStock}
+                  image={item.image}
+                  href={`/menu/${item.id}`}
+                />
+              </div>
+              <div className="hidden lg:block">
+                <MenuMorphCard
+                  title={item.name}
+                  subtitle={`NO. ${String(item.id).padStart(2, "0")} · ${item.category}`}
+                  synopsis={item.description}
+                  stats={[
+                    { value: item.category.toUpperCase(), label: "หมวด" },
+                    {
+                      value: item.inStock ? "พร้อมขาย" : "● หมด",
+                      label: "สถานะ",
+                      tone: item.inStock ? "ok" : "out",
+                    },
+                    { value: `${item.price} ฿`, label: "ราคา", highlight: true },
+                  ]}
+                  scenes={[{ src: item.image, alt: item.name }]}
+                  actionLabel="ดูเมนู"
+                  href={`/menu/${item.id}`}
+                  inStock={item.inStock}
+                  height="430px"
+                />
+              </div>
             </Reveal>
           ))}
         </div>
