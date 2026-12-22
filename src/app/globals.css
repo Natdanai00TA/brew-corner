@@ -138,7 +138,7 @@
 .rmc-ghost-a .rmc-gstats {
   margin-top: auto;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: end;
 }
 .rmc-ghost-a .rmc-gstat {
@@ -235,10 +235,16 @@
   white-space: nowrap;
 }
 .rmc-stat-hi .rmc-sv {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.05;
+}
+.rmc-ghost-b .rmc-stat-hi .rmc-sv {
+  font-size: 26px;
+}
+.rmc-live .rmc-stat-hi .rmc-sv {
+  font-size: inherit;
 }
 .rmc-inkl .rmc-stat-hi .rmc-sv {
   color: #ffffff;
@@ -247,7 +253,7 @@
   color: #141413;
 }
 .rmc-inkl .rmc-stat-ok .rmc-sv {
-  color: #4ade80;
+  color: #f9f4ee;
   font-weight: 500;
 }
 .rmc-inkd .rmc-stat-ok .rmc-sv {
@@ -486,13 +492,13 @@
 }
 @container (max-width: 340px) {
   .rmc-ghost-a .rmc-gstats {
-    grid-template-columns: repeat(4, auto);
+    grid-template-columns: repeat(3, auto);
     justify-content: space-between;
   }
   .rmc-ghost-a .rmc-gstat {
     padding: 0 0 0 8px;
   }
   .rmc-ghost-b .rmc-gstats {
-    gap: 10px;
+    gap: 12px;
   }
 }

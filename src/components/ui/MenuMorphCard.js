@@ -187,6 +187,9 @@ export default function MenuMorphCard({
       if (!el) return;
       const r = at(p, m);
       place(el, r);
+      if (stats[i] && stats[i].highlight) {
+        el.style.fontSize = `${lerp(20, 26, mt)}px`;
+      }
       el.style.opacity = String(
         stats[i] && stats[i].restOnly ? 1 - seg(m, 0, 0.25) : 1
       );

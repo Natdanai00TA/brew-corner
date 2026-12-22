@@ -114,9 +114,8 @@ export default function Home() {
                 synopsis={item.description}
                 stats={[
                   { value: item.category.toUpperCase(), label: "หมวด" },
-                  { value: `${item.calories}`, label: "kcal" },
                   {
-                    value: item.inStock ? "● พร้อมขาย" : "● หมด",
+                    value: item.inStock ? "พร้อมขาย" : "● หมด",
                     label: "สถานะ",
                     tone: item.inStock ? "ok" : "out",
                   },

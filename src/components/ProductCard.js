@@ -16,9 +16,8 @@ export default function ProductCard({
 
   const stats = [
     { value: category.toUpperCase(), label: "หมวด" },
-    { value: `${calories}`, label: "kcal" },
     {
-      value: inStock ? "● พร้อมขาย" : "● หมด",
+      value: inStock ? "พร้อมขาย" : "● หมด",
       label: "สถานะ",
       tone: inStock ? "ok" : "out",
     },
