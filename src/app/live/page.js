@@ -1,0 +1,202 @@
+import Image from "next/image";
+import Link from "next/link";
+import BrewButton from "@/components/BrewButton";
+
+export const metadata = {
+  title: "Live Menu (SSR) | Brew Corner",
+};
+
+const API_URL = "http://localhost:4010";
+
+const ITEM_VISUALS = {
+  Espresso: {
+    cutout: "/images/cutouts/espresso.png",
+    bg: "#9c1458",
+    note: "ช็อตเข้มข้น สกัดสดแรงดัน 9 บาร์",
+  },
+  Latte: {
+    cutout: "/images/cutouts/latte.png",
+    bg: "#11594e",
+    note: "นมนุ่มละมุน ผสานเอสเปรสโซ่คั่วกลาง",
+  },
+  "Matcha Latte": {
+    cutout: "/images/cutouts/matcha-latte.png",
+    bg: "#328524",
+    note: "มัทฉะแท้จากอุจิ ตีเนียนกับนมสดเย็น",
+  },
+};
+
+export default async function LivePage() {
+  const res = await fetch(API_URL);
+  const data = await res.json();
+
+  return (
+    <main className="relative min-h-screen w-full overflow-hidden bg-[#2b1b14] px-6 pt-32 pb-24 text-[#f8eae0] sm:pt-36">
+      {/* Subtle Ambient Warm Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-[#e3c1ad]/10 blur-[120px]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-5xl">
+        {/* Top Row: Rendering Mode Badge + Live/Cached Switcher */}
+        <div className="animate-fade-up flex flex-wrap items-center justify-between gap-4">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-[#e3c1ad]/30 bg-[#1a1009]/80 px-4 py-2 text-xs font-medium tracking-[0.16em] text-[#e3c1ad] uppercase backdrop-blur-md">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-400" />
+            </span>
+            SSR · Dynamic Server Stream
+          </div>
+
+          <nav
+            aria-label="สลับโหมดการเรนเดอร์"
+            className="inline-flex items-center rounded-full border border-[#f8eae0]/15 bg-[#1a1009]/80 p-1 text-xs backdrop-blur-md"
+          >
+            <span className="rounded-full bg-[#e3c1ad] px-4 py-1.5 font-medium tracking-[0.06em] text-[#2b1b14]">
+              /live (SSR)
+            </span>
+            <Link
+              href="/cached"
+              className="rounded-full px-4 py-1.5 font-light tracking-[0.06em] text-[#f8eae0]/75 transition-colors hover:text-[#f8eae0]"
+            >
+              /cached (ISR)
+            </Link>
+          </nav>
+        </div>
+
+        {/* Editorial Heading */}
+        <header className="animate-fade-up mt-8 border-b border-[#f8eae0]/12 pb-8">
+          <p className="font-display text-sm tracking-[0.22em] text-[#e3c1ad]/85 uppercase">
+            BREW CORNER · REAL-TIME DATA FETCHING
+          </p>
+          <h1 className="mt-2 font-display text-4xl font-bold leading-[1.14] tracking-[-0.02em] text-[#f8eae0] sm:text-6xl">
+            หน้า Live (ดึงข้อมูลทุกครั้งที่เปิด)
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm font-light leading-relaxed text-[#f8eae0]/75 sm:text-base">
+            ดึงข้อมูลสดจาก Mock API บน Server Component ทุกคำขอผ่าน{" "}
+            <code className="rounded bg-[#f8eae0]/10 px-1.5 py-0.5 text-xs text-[#e3c1ad]">
+              await fetch()
+            </code>{" "}
+            พร้อม{" "}
+            <code className="rounded bg-[#f8eae0]/10 px-1.5 py-0.5 text-xs text-[#e3c1ad]">
+              loading.js
+            </code>{" "}
+            — รีเฟรชหน้าทุกครั้ง ค่าเวลาจะอัปเดตใหม่ทันที
+          </p>
+        </header>
+
+        {/* Live Timestamp Telemetry Panel */}
+        <section
+          aria-label="เวลาที่ API สร้างข้อมูล"
+          className="animate-fade-up mt-8 grid grid-cols-1 gap-5 rounded-3xl border border-[#f8eae0]/14 bg-[#1a1009]/80 p-6 backdrop-blur-md sm:grid-cols-12 sm:items-center sm:p-8"
+        >
+          <div className="sm:col-span-7">
+            <p className="text-xs font-light tracking-[0.14em] text-[#f8eae0]/60 uppercase">
+              API Response Timestamp
+            </p>
+            <p className="mt-1 text-sm font-light text-[#e3c1ad]">
+              เวลาที่ API สร้างข้อมูล:
+            </p>
+            <p className="mt-2 font-display text-5xl font-bold tracking-[0.04em] text-[#f8eae0] tabular-nums sm:text-6xl">
+              {data.time}
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2.5 border-t border-[#f8eae0]/10 pt-5 text-xs sm:col-span-5 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-7">
+            <div className="flex items-center justify-between">
+              <span className="font-light text-[#f8eae0]/55">Render Mode</span>
+              <span className="rounded-full border border-[#e3c1ad]/30 bg-[#e3c1ad]/10 px-2.5 py-0.5 font-medium text-[#e3c1ad]">
+                ◐ Partial Prerender (SSR)
+              </span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="font-light text-[#f8eae0]/55">Source API</span>
+              <span className="text-[#f8eae0]/90">localhost:4010</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="font-light text-[#f8eae0]/55">Cache Policy</span>
+              <span className="text-[#f8eae0]/90">ดึงสดทุกคำขอ (No Cache)</span>
+            </div>
+          </div>
+        </section>
+
+        {/* Menu List from Mock API */}
+        <section className="mt-10" aria-label="รายการเมนูจาก Mock API">
+          <div className="mb-5 flex items-baseline justify-between">
+            <h2 className="font-display text-xl tracking-[0.06em] text-[#f8eae0] uppercase">
+              LIVE MENU ITEMS ({data.items.length})
+            </h2>
+            <span className="text-xs font-light text-[#f8eae0]/55">
+              ข้อมูลสดจาก JSON API
+            </span>
+          </div>
+
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+            {data.items.map((item, idx) => {
+              const visual = ITEM_VISUALS[item.name] || {
+                cutout: "/images/cutouts/espresso.png",
+                bg: "#7a4427",
+                note: "ชงสดใหม่แก้วต่อแก้ว",
+              };
+
+              return (
+                <li
+                  key={item.id}
+                  className="group overflow-hidden rounded-2xl border border-[#f8eae0]/12 bg-[#1a1009]/75 transition-transform duration-500 hover:-translate-y-1.5"
+                >
+                  <div
+                    className="relative flex h-52 items-center justify-center overflow-hidden p-6"
+                    style={{
+                      background: `radial-gradient(circle at 50% 42%, ${visual.bg} 0%, #1d120c 100%)`,
+                    }}
+                  >
+                    <span className="absolute top-3.5 left-4 font-display text-xs tracking-[0.18em] text-[#f8eae0]/65">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <div className="relative h-36 w-36 transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-3">
+                      <Image
+                        src={visual.cutout}
+                        alt={item.name}
+                        fill
+                        sizes="160px"
+                        className="object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.45)]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="p-5">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h3 className="font-display text-xl font-bold tracking-[0.02em] text-[#f8eae0]">
+                        {item.name}
+                      </h3>
+                      <span className="shrink-0 font-display text-xl font-bold text-[#e3c1ad] tabular-nums">
+                        {item.price} บาท
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs font-light text-[#f8eae0]/60">
+                      {visual.note}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        {/* Bottom Actions */}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#f8eae0]/12 pt-8">
+          <BrewButton href="/cached" variant="dark-circle">
+            เทียบกับหน้า /cached (ISR)
+          </BrewButton>
+          <Link
+            href="/menu"
+            className="text-xs font-light tracking-[0.14em] text-[#f8eae0]/70 uppercase transition-colors hover:text-[#e3c1ad]"
+          >
+            กลับไปหน้าเมนูทั้งหมด →
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
+}
