@@ -8,7 +8,7 @@ export default function MenuPage() {
   const availableCount = products.filter((item) => item.inStock).length;
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20">
+    <main className="mx-auto w-full max-w-6xl px-6 pt-28 pb-16 sm:pt-32 sm:pb-20">
       {/* WatchHouse Editorial Header */}
       <div className="animate-fade-up flex flex-col items-start justify-between gap-6 border-b border-brand-900/15 pb-8 sm:flex-row sm:items-end">
         <div>

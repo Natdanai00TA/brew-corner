@@ -22,7 +22,7 @@ export default async function ProductPage({ params }) {
   const formattedId = String(product.id).padStart(2, "0");
 
   return (
-    <main className="animate-fade-up mx-auto w-full max-w-5xl px-6 py-14 sm:py-20">
+    <main className="animate-fade-up mx-auto w-full max-w-5xl px-6 pt-28 pb-16 sm:pt-32 sm:pb-20">
       <Link
         href="/menu"
         className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-stone-500 uppercase transition-colors hover:text-brand-900"

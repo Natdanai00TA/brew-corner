@@ -5,7 +5,7 @@ export const metadata = { title: "เกี่ยวกับร้าน | Brew
 
 export default function AboutPage() {
   return (
-    <main className="animate-fade-up mx-auto w-full max-w-5xl px-6 py-16 sm:py-24">
+    <main className="animate-fade-up mx-auto w-full max-w-5xl px-6 pt-28 pb-16 sm:pt-32 sm:pb-24">
       <p className="text-[11px] font-medium tracking-[0.22em] text-accent uppercase">
         Our House
       </p>

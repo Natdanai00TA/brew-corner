@@ -9,6 +9,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-kanit), "Kanit", sans-serif;
+  --font-display: var(--font-oswald), var(--font-kanit), "Kanit", sans-serif;
   --font-mono: var(--font-kanit), "Kanit", sans-serif;
 }
 
@@ -25,13 +26,16 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    overflow-x: clip;
+    overscroll-behavior: none;
   }
 
   body {
-    background-color: #f9f4ee;
+    background-color: #2b1b14;
     color: #141413;
     font-family: var(--font-kanit), "Kanit", sans-serif;
+    overflow-x: clip;
+    overscroll-behavior: none;
   }
 }
 
@@ -522,4 +526,411 @@
   .rmc-ghost-b .rmc-gstats {
     gap: 12px;
   }
+}
+
+
+/* ============================================================================
+   BREW CORNER DESIGN SYSTEM — EXACT HOVER PHYSICS, MARQUEES & MOTION TOKENS
+   ============================================================================ */
+:root {
+  --brew-brown-600: #2b1b14;
+  --brew-brown-500: #35221a;
+  --brew-brown-400: #56372a;
+  --brew-brown-800: #1a100c;
+  --brew-brown-900: #110b08;
+  --brew-creme-50: #fcf3ed;
+  --brew-creme-100: #f8eae0;
+  --brew-creme-300: #edd1bd;
+  --brew-creme-400: #e3c1ad;
+  --brew-yellow: #ffd300;
+  --brew-moss-700: #142115;
+  --brew-moss-600: #23301e;
+  --brew-moss-500: #3b463c;
+  --brew-leaf-25: #f0ffdf;
+  --brew-ease-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --brew-ease-bg: cubic-bezier(0.86, 0, 0.07, 1);
+  --brew-ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --brew-ease-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --brew-ease-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --brew-ease-arrow: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Signature Detached Pill + Circle-Merge + Dual Ghost Arrow CTA */
+.brew-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  transition: transform 0.25s cubic-bezier(0.55, 0.085, 0.68, 0.53);
+}
+.brew-btn:active {
+  transform: scale(0.98);
+}
+.brew-btn-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(100% - 48px);
+  border-radius: 60px;
+  background: var(--brew-creme-400);
+  z-index: 0;
+  transition: width 0.325s var(--brew-ease-bg), transform 0.325s var(--brew-ease-bg);
+}
+.brew-btn-label {
+  position: relative;
+  z-index: 1;
+  padding: 0 28px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--brew-brown-500);
+  left: 0;
+  white-space: nowrap;
+  transition: left 0.45s var(--brew-ease-spring);
+}
+.brew-btn-circle {
+  position: relative;
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  border-radius: 48px;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--brew-brown-400);
+  color: var(--brew-creme-100);
+  flex: none;
+  transition:
+    margin 0.45s var(--brew-ease-spring),
+    width 0.45s var(--brew-ease-spring),
+    height 0.45s var(--brew-ease-spring),
+    border-radius 0.45s var(--brew-ease-spring);
+}
+@media (hover: hover) {
+  .brew-btn:hover .brew-btn-bg {
+    width: 100%;
+  }
+  .brew-btn:hover .brew-btn-label {
+    left: 4px;
+  }
+  .brew-btn:hover .brew-btn-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 60px;
+    margin: 4px;
+  }
+}
+
+.brew-btn-dark .brew-btn-circle {
+  background: var(--brew-brown-500);
+}
+.brew-btn-quiz .brew-btn-bg {
+  background: #ffffff;
+  box-shadow: 0 8px 22px -12px rgba(43, 27, 20, 0.28);
+}
+.brew-btn-quiz .brew-btn-circle {
+  background: var(--brew-yellow);
+  color: var(--brew-brown-500);
+}
+.brew-btn-leaf .brew-btn-bg {
+  background: var(--brew-leaf-25);
+}
+.brew-btn-leaf .brew-btn-label {
+  color: var(--brew-moss-600);
+}
+.brew-btn-leaf .brew-btn-circle {
+  background: var(--brew-moss-500);
+  color: var(--brew-leaf-25);
+}
+
+/* Dual Ghost Arrow Slide-Out / Slide-In (crisp, smooth glide) */
+.brew-arrow-track {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  flex: none;
+}
+.brew-arr-main,
+.brew-arr-ghost {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.45s var(--brew-ease-arrow);
+}
+.brew-arr-ghost {
+  transform: translateX(-125%);
+}
+@media (hover: hover) {
+  .brew-btn:hover .brew-arr-main,
+  .brew-marquee-card:hover .brew-arr-main,
+  .brew-bento-arrow:hover .brew-arr-main {
+    transform: translateX(125%);
+  }
+  .brew-btn:hover .brew-arr-ghost,
+  .brew-marquee-card:hover .brew-arr-ghost,
+  .brew-bento-arrow:hover .brew-arr-ghost {
+    transform: translateX(0);
+  }
+}
+
+/* Footer links Brew Corner hover */
+.brew-footer-link {
+  transition: opacity 0.5s var(--brew-ease-quart), transform 0.5s var(--brew-ease-quart);
+}
+@media (hover: hover) {
+  .brew-footer-link:hover {
+    opacity: 0.6;
+    transform: translateX(2px) scale(0.99);
+  }
+}
+
+/* Hero Slide 6-second Progress Bar */
+@keyframes brewSlideFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.brew-slide-fill {
+  transform-origin: left center;
+  animation: brewSlideFill 7s linear forwards;
+}
+
+/* Spinning Quiz Mandala Ring (24s linear infinite) */
+@keyframes brewSpinRing {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(1turn);
+  }
+}
+.brew-quiz-ring {
+  animation: brewSpinRing 24s linear infinite;
+}
+
+/* Infinite Product Marquee */
+@keyframes brewMarqueeLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes brewMarqueeRight {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.brew-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: brewMarqueeLeft 44s linear infinite;
+}
+.brew-marquee-wrap:hover .brew-marquee-track {
+  animation-play-state: paused;
+}
+.brew-dual-left {
+  display: flex;
+  width: max-content;
+  animation: brewMarqueeLeft 38s linear infinite;
+}
+.brew-dual-right {
+  display: flex;
+  width: max-content;
+  animation: brewMarqueeRight 42s linear infinite;
+}
+
+/* Product Marquee Desktop Hover-Only Title Reveal */
+.brew-marquee-img {
+  transition: transform 1s var(--brew-ease-expo);
+}
+.brew-marquee-card:hover .brew-marquee-img {
+  transform: scale(1.07);
+}
+.brew-marquee-meta {
+  transition: transform 0.5s var(--brew-ease-expo), opacity 0.5s var(--brew-ease-expo);
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .brew-marquee-meta {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  .brew-marquee-card:hover .brew-marquee-meta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Speckled Cream Paper Texture (Culture, Quiz, Journal) */
+.brew-paper-bg {
+  background-color: #f8eae0;
+  background-image:
+    radial-gradient(rgba(86, 55, 42, 0.085) 1px, transparent 1px),
+    radial-gradient(rgba(154, 74, 46, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px, 44px 44px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Journal card exact hover */
+.brew-journal-img {
+  transition: transform 0.65s var(--brew-ease-quart);
+}
+.brew-journal-card:hover .brew-journal-img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brew-marquee-track,
+  .brew-dual-left,
+  .brew-dual-right,
+  .brew-quiz-ring,
+  .brew-slide-fill {
+    animation: none;
+  }
+}
+
+
+/* ============================================================================
+   EXACT BREW CORNER NOTCHED NAVBAR & MEGA-MENU POPUP CHOREOGRAPHY
+   ============================================================================ */
+.brew-nav-shell {
+  width: clamp(780px, calc(660px + 24vw), 1080px);
+  max-width: calc(100vw - 290px);
+}
+
+.brew-nav-bg {
+  background-color: rgba(20, 13, 8, 0.62);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  clip-path: url(#brew-menu-notch);
+}
+
+/* Masked diagonal gradient border pill (whisper-thin Brew hairline) */
+.brew-nav-pill-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 0.5px;
+  border-radius: 110px;
+  background: linear-gradient(to top right, rgba(252, 243, 237, 0.9), rgba(110, 110, 110, 0.4), rgba(252, 243, 237, 0.9));
+  -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  -webkit-mask-origin: content-box, border-box;
+  mask-origin: content-box, border-box;
+  -webkit-mask-clip: content-box, border-box;
+  mask-clip: content-box, border-box;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.28;
+}
+
+/* Mega-Menu Popup Shell (exact scaleY(0.5) translateY(-10px) -> 1) */
+.brew-submenu {
+  height: 292px;
+  border-radius: 19px;
+  background-color: rgba(20, 13, 8, 0.76);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  transform-origin: top center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px) scaleY(0.5);
+  transition:
+    opacity 0.5s var(--brew-ease-expo),
+    transform 0.5s var(--brew-ease-expo),
+    visibility 0.5s;
+}
+.brew-submenu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scaleY(1);
+}
+
+/* Inner Title (-10px -> 0) & Cards (+10px -> 0) at 0.1s delay */
+.brew-sub-title {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 0.5s var(--brew-ease-expo),
+    transform 0.5s var(--brew-ease-expo);
+}
+.brew-sub-cards {
+  opacity: 0;
+  transform: translateX(10px);
+  transition:
+    opacity 0.5s var(--brew-ease-expo),
+    transform 0.5s var(--brew-ease-expo);
+}
+.brew-submenu.is-open .brew-sub-title,
+.brew-submenu.is-open .brew-sub-cards {
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    opacity 0.4s var(--brew-ease-expo) 0.1s,
+    transform 0.4s var(--brew-ease-expo) 0.1s;
+}
+
+/* Media card hover: scale(1.05) + title translateY(4px) in 0.75s expo */
+.brew-sub-media {
+  transition: transform 0.75s var(--brew-ease-expo);
+  transform: translateZ(0) scale(1);
+}
+.brew-sub-card-title {
+  transition: transform 0.75s var(--brew-ease-expo);
+}
+@media (hover: hover) {
+  .brew-sub-card:hover .brew-sub-media {
+    transform: translateZ(0) scale(1.05);
+  }
+  .brew-sub-card:hover .brew-sub-card-title {
+    transform: translateY(4px);
+  }
+}
+
+/* Bottom Row: instant reset on close, 0.25s delayed rise on open */
+.brew-sub-bottom {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: none;
+}
+.brew-submenu.is-open .brew-sub-bottom {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.5s var(--brew-ease-expo) 0.25s,
+    transform 0.5s var(--brew-ease-expo) 0.25s;
+}
+.brew-sub-sep::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.28);
+}
+.brew-sub-sep::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
 }
